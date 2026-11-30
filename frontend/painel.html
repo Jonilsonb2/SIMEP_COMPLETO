@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIMEP | Painel</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+  <main class="panel wide">
+    <header>
+      <img src="image/logo-simep.png" class="logo" alt="SIMEP">
+      <button id="sair" class="secondary" type="button">Sair</button>
+    </header>
+
+    <section class="page-heading" aria-labelledby="tituloPainel">
+      <h1 id="tituloPainel">Painel de matrículas</h1>
+      <p id="ola"></p>
+    </section>
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <section id="responsavel" aria-label="Área do responsável">
+      <section class="profile-section" aria-labelledby="tituloMeusDados">
+        <div class="section-heading">
+          <div>
+            <h2 id="tituloMeusDados">Meus dados</h2>
+            <p>Informações da sua conta</p>
+          </div>
+          <button id="editarPerfil" class="secondary" type="button">Editar dados</button>
+        </div>
+        <dl id="meusDadosVisualizacao" class="profile-details">
+          <dt>Nome</dt>
+          <dd id="meuNome"></dd>
+          <dt>E-mail</dt>
+          <dd id="meuEmail"></dd>
+          <dt>CPF</dt>
+          <dd id="meuCpf"></dd>
+          <dt>Telefone</dt>
+          <dd id="meuTelefone"></dd>
+        </dl>
+        <form id="perfilResponsavel" class="profile-form" hidden>
+          <label>Nome completo<input name="nome" id="perfilNome" autocomplete="name" required maxlength="255"></label>
+          <label>E-mail<input name="email" id="perfilEmail" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>CPF<input name="cpf" id="perfilCpf" inputmode="numeric" autocomplete="off" required></label>
+          <label>Telefone com DDD<input name="telefone" id="perfilTelefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" required></label>
+          <div class="profile-actions">
+            <button id="cancelarEdicaoPerfil" class="secondary" type="button">Cancelar</button>
+            <button type="submit">Salvar dados</button>
+          </div>
+        </form>
+      </section>
+
+      <h2>Cadastrar estudante</h2>
+      <form id="aluno">
+        <label>Nome<input name="nome" required></label>
+        <label>Nascimento<input name="nascimento" type="date"></label>
+        <label>CPF (opcional)<input name="cpf"></label>
+        <label>Endereço de residência<input name="endereco" required></label>
+        <button>Salvar estudante</button>
+      </form>
+
+      <h2>Solicitar matrícula</h2>
+      <form id="matricula">
+        <label>Estudante<select name="alunoId" id="alunos" required></select></label>
+        <label>Escola<select id="escolas" required></select></label>
+        <label>Turma<select name="turmaId" id="turmas" required></select></label>
+        <fieldset id="matriculaDocumentos" hidden disabled>
+          <legend>Documentos do estudante</legend>
+          <label>RG/CPF (opcional)<input name="rgCpf" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
+          <label>Certidão de nascimento<input name="certidaoNascimento" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></label>
+          <label>Comprovante de endereço<input name="comprovanteEndereco" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></label>
+          <label>Histórico escolar<input name="historicoEscolar" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></label>
+        </fieldset>
+        <button type="submit">Solicitar matrícula</button>
+      </form>
+    </section>
+
+    <section id="gestao" hidden aria-labelledby="tituloEquipe">
+      <div class="staff-heading">
+        <div>
+          <p class="eyebrow" id="papelEquipe"></p>
+          <h2 id="tituloEquipe">Ambiente escolar</h2>
+        </div>
+        <p class="staff-description">Unidades, turmas e solicitações de matrícula</p>
+      </div>
+
+      <dl class="staff-metrics" aria-label="Indicadores da rede">
+        <div class="staff-metric">
+          <dt>Escolas</dt>
+          <dd id="totalEscolas">0</dd>
+        </div>
+        <div class="staff-metric">
+          <dt>Turmas</dt>
+          <dd id="totalTurmas">0</dd>
+        </div>
+        <div class="staff-metric">
+          <dt>Pendentes</dt>
+          <dd id="totalPendentes">0</dd>
+        </div>
+        <div class="staff-metric">
+          <dt>Matriculadas</dt>
+          <dd id="totalAprovadas">0</dd>
+        </div>
+      </dl>
+
+      <section class="staff-section" aria-labelledby="tituloUnidades">
+        <div class="section-heading">
+          <div>
+            <h2 id="tituloUnidades">Escolas e turmas</h2>
+            <p>Unidades cadastradas e capacidade por turma</p>
+          </div>
+        </div>
+        <div id="unidadesList" class="school-list" aria-live="polite"></div>
+      </section>
+
+      <section class="staff-section" aria-labelledby="tituloCadastros">
+        <div class="section-heading">
+          <div>
+            <h2 id="tituloCadastros">Cadastros da rede</h2>
+            <p>Adicione uma unidade e organize suas vagas</p>
+          </div>
+        </div>
+        <div class="staff-forms">
+          <form id="escola" class="staff-form">
+            <h3>Nova escola</h3>
+            <label>Nome da escola<input name="nome" required></label>
+            <label>Endereço<input name="endereco"></label>
+            <button>Cadastrar escola</button>
+          </form>
+          <form id="turma" class="staff-form">
+            <h3>Nova turma</h3>
+            <label>Nome da turma<input name="nome" required></label>
+            <label>Turno
+              <select name="turno" required>
+                <option value="">Selecione um turno</option>
+                <option value="MANHA">Manhã</option>
+                <option value="TARDE">Tarde</option>
+                <option value="NOITE">Noite</option>
+              </select>
+            </label>
+            <label>Escola<select name="escolaId" id="escolasGestao" required></select></label>
+            <label>Vagas<input name="vagas" type="number" min="1" required></label>
+            <button>Cadastrar turma</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="gestaoContas" class="staff-section" aria-labelledby="tituloContas" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="tituloContas">Acessos da escola</h2>
+            <p>Crie credenciais para uma pessoa da equipe escolar</p>
+          </div>
+        </div>
+        <form id="contaEscola" class="staff-form">
+          <label>Nome completo<input name="nome" autocomplete="name" required></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label>
+          <label>Senha temporária<input name="senha" type="password" minlength="6" autocomplete="new-password" required></label>
+          <button>Criar acesso de escola</button>
+        </form>
+      </section>
+    </section>
+
+    <section class="requests-section" aria-labelledby="tituloSolicitacoes">
+      <div class="section-heading requests-heading">
+        <div>
+          <h2 id="tituloSolicitacoes">Solicitações</h2>
+          <p id="descricaoSolicitacoes">Acompanhe o andamento das matrículas</p>
+        </div>
+        <div class="request-filters">
+          <label>Buscar<input id="buscaSolicitacao" type="search" placeholder="Estudante ou protocolo"></label>
+          <label>Status
+            <select id="filtroStatus">
+              <option value="TODAS">Todos</option>
+              <option value="PENDENTE">Pendente</option>
+              <option value="APROVADA">Aprovada</option>
+              <option value="REJEITADA">Rejeitada</option>
+              <option value="CANCELADA">Cancelada</option>
+            </select>
+          </label>
+          <button id="atualizar" class="secondary" type="button">Atualizar</button>
+        </div>
+      </div>
+      <div id="solicitacoes" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="justificativaRejeicaoDialog" aria-labelledby="tituloJustificativa">
+    <form id="justificativaRejeicaoForm">
+      <h2 id="tituloJustificativa">Justificativa</h2>
+      <label id="rotuloJustificativa" for="justificativaRejeicaoInput">Motivo</label>
+      <textarea id="justificativaRejeicaoInput" maxlength="1000" required></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="cancelarRejeicao">Cancelar</button>
+        <button type="submit">Confirmar rejeição</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="comprovanteDialog" aria-labelledby="tituloComprovante">
+    <h2 id="tituloComprovante">Comprovante de matrícula</h2>
+    <dl id="comprovanteDetalhes" class="receipt-details"></dl>
+    <img id="comprovanteQr" class="receipt-qr" alt="QR Code para validar o comprovante" hidden>
+    <a id="comprovanteValidacao" class="receipt-validation" target="_blank" rel="noopener noreferrer" hidden>Validar autenticidade</a>
+    <p id="comprovanteErro" class="receipt-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button id="fecharComprovante" class="secondary" type="button">Fechar</button>
+      <button id="baixarComprovante" type="button">Baixar PDF</button>
+    </div>
+  </dialog>
+  <script src="js/api.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIMEP | Primeiro acesso de gestão</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+  <main class="panel">
+    <img src="image/logo-simep.png" class="logo" alt="SIMEP">
+    <h1>Primeiro acesso de gestão</h1>
+    <p>Crie a conta inicial da rede.</p>
+    <form id="formGestao">
+      <label>Chave de configuração<input name="setupKey" type="password" autocomplete="current-password" required></label>
+      <label>Nome completo<input name="nome" autocomplete="name" required></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label>
+      <label>Senha (mínimo 6 caracteres)<input name="senha" type="password" minlength="6" autocomplete="new-password" required></label>
+      <button>Criar conta de gestão</button>
+    </form>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <a href="index.html">Voltar ao login</a>
+  </main>
+  <script src="js/api.js"></script>
+  <script>
+    document.querySelector('#formGestao').onsubmit = async event => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(event.currentTarget));
+      const setupKey = values.setupKey;
+      delete values.setupKey;
+      const message = document.querySelector('#msg');
+      const submit = event.currentTarget.querySelector('button');
+      submit.disabled = true;
+      message.textContent = '';
+      try {
+        const result = await api('/auth/bootstrap-gestao', {
+          method: 'POST',
+          headers: { 'X-Setup-Key': setupKey },
+          body: JSON.stringify(values)
+        });
+        sessionStorage.setItem('simep_token', result.token);
+        sessionStorage.setItem('simep_usuario', JSON.stringify(result.usuario));
+        location.href = 'painel.html';
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    };
+  </script>
+</body>
+
+</html>

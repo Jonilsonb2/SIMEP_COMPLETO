@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIMEP | Cadastro</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+  <main class="panel"><img src="image/logo-simep.png" class="logo" alt="SIMEP">
+    <h1>Cadastro de responsável</h1>
+    <form id="form"><label>Nome completo<input name="nome" required></label><label>E-mail<input name="email" type="email" required></label><label>CPF<input name="cpf" required></label><label>Telefone com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" pattern="[0-9+() -]{10,20}" required></label><label>Senha (mínimo 6 caracteres)<input name="senha" type="password" minlength="6" required></label><button type="submit">Cadastrar</button></form>
+    <p id="msg" role="status"></p><a href="index.html">Voltar ao login</a>
+  </main>
+  <script src="js/api.js"></script>
+  <script>document.querySelector('#form').onsubmit = async e => { e.preventDefault(); let data = Object.fromEntries(new FormData(e.target)); try { let r = await api('/auth/cadastro', { method: 'POST', body: JSON.stringify(data) }); sessionStorage.setItem('simep_token', r.token); sessionStorage.setItem('simep_usuario', JSON.stringify(r.usuario)); location.href = 'painel.html' } catch (err) { document.querySelector('#msg').textContent = err.message } }</script>
+</body>
+
+</html>

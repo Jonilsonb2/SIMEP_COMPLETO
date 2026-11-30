@@ -1,0 +1,9 @@
+**/target/
+**/data/
+**/node_modules/
+whatsapp-bridge/auth*/
+**/.env
+**/.idea/
+**/.vscode/
+**/.DS_Store
+*.log
